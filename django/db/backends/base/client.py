@@ -28,4 +28,7 @@ class BaseDatabaseClient:
             self.connection.settings_dict, parameters
         )
         env = {**os.environ, **env} if env else None
-        subprocess.run(args, env=env, check=True)
+        try: 
+            subprocess.run(args, env=env, check=True)
+        except KeyboardInterrupt:
+            print("\nCancelled.")
